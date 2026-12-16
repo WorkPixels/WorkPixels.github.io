@@ -11,25 +11,26 @@
 <li>the folder and tags you assign</li>
 <li>the time Localmarks saved or updated the row</li>
 </ul>
-<p><code>chrome.storage.local</code> holds the theme you pick (<code>system</code>, <code>light</code>, or <code>dark</code>).</p>
-<p>This build does not contact a license server. After the publisher turns payments on, a later build may also store a license status object in <code>chrome.storage.local</code> (<code>licenseStatus</code>: plan, price label, and whether the last check succeeded). That object does not include bookmark text.</p>
-<p>Bookmark text, folders, and tags are not written to <code>chrome.storage.sync</code>. If payments are later turned on, the ExtensionPay library may store its own install key in <code>chrome.storage.sync</code>. Chrome can sync that key with the Google account signed in to Chrome. Bookmark content stays out of that store.</p>
+<p><code>chrome.storage.local</code> holds the theme you pick (<code>system</code>, <code>light</code>, or <code>dark</code>) and a license status object (<code>licenseStatus</code>: plan, the $19 price label, and whether the last check succeeded). That object does not include bookmark text.</p>
+<p>Bookmark text, folders, and tags are not written to <code>chrome.storage.sync</code>. ExtensionPay stores its install key and license record in <code>chrome.storage.sync</code>. That record can include the email you give ExtensionPay. Chrome can sync it with the Google account signed in to Chrome. Bookmark content stays out of that store.</p>
 <h2>What leaves the device</h2>
-<p>This build makes no network request for bookmarks, search, folders, export, or licensing.</p>
+<p>Search, folders, tags, and export stay on this device. They are not uploaded.</p>
 <p>The reader runs inside the bookmarks tab you have open (<code>https://x.com/i/bookmarks</code> or <code>https://twitter.com/i/bookmarks</code>). It reads posts the page has already rendered and sends those fields to the extension service worker in the same browser. It does not read site cookies, authorization headers, or <code>localStorage</code> belonging to X. It does not call <code>https://x.com/i/api/</code> or any other X API. It does not send bookmarks to the extension author.</p>
 <p>The library does not embed images from X. Media URLs are stored as text. On the free plan they are counted and omitted from export. On Pro they can be shown as links you choose to open.</p>
 <p>Import and export use files you pick or download. Those files stay where you put them.</p>
 <p>There is no analytics, crash reporter, or advertising SDK in this extension.</p>
-<h2>If payments are turned on later</h2>
-<p>The ExtensionPay extension id in this package is <code>localmarks-pro</code>. The publisher has to set <code>paymentsLive</code> and ship a new build before any license check runs. That future build would talk only to <code>https://extensionpay.com</code> when you open checkout, restore a purchase, or refresh the license. Pro is unlocked only when ExtensionPay reports <code>user.paid</code>. An unpacked install uses ExtensionPay test mode. ExtensionPay leaves test mode only when the extension is published:</p>
+<h2>Payments</h2>
+<p>Pro is a one-time $19 purchase. There is no free trial. The ExtensionPay extension id is <code>localmarks-pro</code>.</p>
+<p>ExtensionPay handles checkout and uses Stripe to charge the card. Localmarks never receives the card number, the card expiry, or the CVC. You enter those on ExtensionPay.</p>
+<p>Localmarks talks only to <code>https://extensionpay.com</code> for the license:</p>
 <ul>
-<li>a request to create an install key</li>
-<li>a request to read whether that key has a paid plan</li>
+<li>creating an install key when you open checkout or restore a purchase</li>
+<li>reading whether that key is paid, including when you refresh the license</li>
 </ul>
-<p>Those requests do not include bookmark text, folders, tags, or your X identity. Card details are entered on ExtensionPay, which uses Stripe. Localmarks does not receive the card number. Until that build exists, the Pro page states that this build cannot charge you.</p>
+<p>Pro unlocks on this install only when ExtensionPay reports <code>user.paid</code>. Those requests do not include bookmark text, folders, tags, or your X identity.</p>
 <h2>Retention</h2>
 <p>The library remains until you use <strong>Delete all local bookmarks</strong> in Settings, or you remove the extension and Chrome deletes its storage. Deleting local data does not change your X account. Uninstalling Localmarks does not remove bookmarks from X.</p>
 <h2>Children</h2>
 <p>Localmarks is not directed at children under 13, and it does not knowingly collect personal information from children.</p>
 <h2>Changes</h2>
-<p>The publisher will update the date above when this policy changes and will host the current copy at the URL submitted with the Chrome Web Store listing.</p></body></html>
+<p>The publisher will update the date above when this policy changes. The current copy is https://workpixels.github.io/localmarks/privacy/</p></body></html>
