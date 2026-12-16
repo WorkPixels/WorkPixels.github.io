@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Localmarks privacy policy</title><style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:760px;margin:40px auto;padding:0 20px;line-height:1.6;color:#222}code{background:#f3f3f3;padding:1px 4px;border-radius:3px}a{color:#0a58ca}</style></head><body><h1>Localmarks privacy policy</h1>
+<p>Last updated: 16 December 2026</p>
+<p>Localmarks is a Chrome extension that searches, organizes, and exports bookmarks from the X bookmarks page you are viewing. The publisher of the Chrome Web Store listing is responsible for this policy. Contact: myquestexp@gmail.com.</p>
+<h2>Data stored on this device</h2>
+<p>Localmarks stores your library in this browser profile.</p>
+<p>IndexedDB database <code>localmarks</code> holds:</p>
+<ul>
+<li>post id, public post URL, author name, author handle, and post date</li>
+<li>post text and quoted text</li>
+<li>media URLs and outbound link URLs that were visible in the page</li>
+<li>the folder and tags you assign</li>
+<li>the time Localmarks saved or updated the row</li>
+</ul>
+<p><code>chrome.storage.local</code> holds the theme you pick (<code>system</code>, <code>light</code>, or <code>dark</code>).</p>
+<p>This build does not contact a license server. After the publisher turns payments on, a later build may also store a license status object in <code>chrome.storage.local</code> (<code>licenseStatus</code>: plan, price label, and whether the last check succeeded). That object does not include bookmark text.</p>
+<p>Bookmark text, folders, and tags are not written to <code>chrome.storage.sync</code>. If payments are later turned on, the ExtensionPay library may store its own install key in <code>chrome.storage.sync</code>. Chrome can sync that key with the Google account signed in to Chrome. Bookmark content stays out of that store.</p>
+<h2>What leaves the device</h2>
+<p>This build makes no network request for bookmarks, search, folders, export, or licensing.</p>
+<p>The reader runs inside the bookmarks tab you have open (<code>https://x.com/i/bookmarks</code> or <code>https://twitter.com/i/bookmarks</code>). It reads posts the page has already rendered and sends those fields to the extension service worker in the same browser. It does not read site cookies, authorization headers, or <code>localStorage</code> belonging to X. It does not call <code>https://x.com/i/api/</code> or any other X API. It does not send bookmarks to the extension author.</p>
+<p>The library does not embed images from X. Media URLs are stored as text. On the free plan they are counted and omitted from export. On Pro they can be shown as links you choose to open.</p>
+<p>Import and export use files you pick or download. Those files stay where you put them.</p>
+<p>There is no analytics, crash reporter, or advertising SDK in this extension.</p>
+<h2>If payments are turned on later</h2>
+<p>The ExtensionPay extension id in this package is <code>localmarks-pro</code>. The publisher has to set <code>paymentsLive</code> and ship a new build before any license check runs. That future build would talk only to <code>https://extensionpay.com</code> when you open checkout, restore a purchase, or refresh the license. Pro is unlocked only when ExtensionPay reports <code>user.paid</code>. An unpacked install uses ExtensionPay test mode. ExtensionPay leaves test mode only when the extension is published:</p>
+<ul>
+<li>a request to create an install key</li>
+<li>a request to read whether that key has a paid plan</li>
+</ul>
+<p>Those requests do not include bookmark text, folders, tags, or your X identity. Card details are entered on ExtensionPay, which uses Stripe. Localmarks does not receive the card number. Until that build exists, the Pro page states that this build cannot charge you.</p>
+<h2>Retention</h2>
+<p>The library remains until you use <strong>Delete all local bookmarks</strong> in Settings, or you remove the extension and Chrome deletes its storage. Deleting local data does not change your X account. Uninstalling Localmarks does not remove bookmarks from X.</p>
+<h2>Children</h2>
+<p>Localmarks is not directed at children under 13, and it does not knowingly collect personal information from children.</p>
+<h2>Changes</h2>
+<p>The publisher will update the date above when this policy changes and will host the current copy at the URL submitted with the Chrome Web Store listing.</p></body></html>
