@@ -1,30 +1,25 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Harbor privacy policy</title><style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:760px;margin:40px auto;padding:0 20px;line-height:1.6;color:#222}code{background:#f3f3f3;padding:1px 4px;border-radius:3px}a{color:#0a58ca}</style></head><body><h1>Harbor privacy policy</h1>
+<p>Published at: https://workpixels.github.io/harbor/privacy/</p>
 <p>Last updated: 16 December 2026.</p>
-<p>Harbor is a text expander. It replaces shortcuts you define with snippets you save. This policy describes the build in this repository.</p>
+<p>Harbor is a text expander. It replaces shortcuts you define with snippets you save. This policy describes the extension submitted to the Chrome Web Store.</p>
 <h2>What stays on your device</h2>
 <p>Snippets, folders, settings, automatic backups, and a mirror copy of the library are stored in <code>chrome.storage.local</code> in the browser profile where Harbor is installed. A separate local record stores how many times each snippet was inserted and when, keyed by snippet id. Harbor does not store the text you were typing.</p>
 <p>The content script runs on sites you visit so a shortcut can expand in the field you are using. It reads only a short stretch of text before the caret (at most 41 characters), compares that stretch in memory with your saved shortcuts, and then discards it. It does not write what you type to storage, does not log keystrokes, and does not send page content anywhere.</p>
 <p>You can turn expansion off in Settings. You can also remove Harbor. Removing the extension deletes the local library. Export a JSON file if you want a copy outside the browser.</p>
 <h2>Clipboard</h2>
 <p>Harbor asks for clipboard access only if you click "Allow clipboard reading" in Settings. The permission is optional. If you allow it, Harbor reads the clipboard only while expanding a snippet that contains <code>{{clipboard}}</code>, through a small offscreen document. It does not read the clipboard while you type, and it does not store the clipboard text.</p>
-<h2>Payments in this build</h2>
-<p>This build's license mode is <code>test</code>. It does not contact ExtensionPay or any other server. It does not create a payment account. A switch on the Pro page can preview Pro features on this browser. That switch is stored locally, is labeled as a preview, and is not a purchase.</p>
-<p>The ExtensionPay id in this project is <code>harbor-pro</code> ($9.99 one-time). The client is included so licensing can be turned on without a backend. Turning it on means setting <code>licenseMode</code> to <code>extensionpay</code> in <code>harbor.config.json</code> and rebuilding. In that mode, and only in that mode, Pro follows ExtPay <code>user.paid</code>:</p>
-<ul>
-<li>The background service worker may contact <code>https://extensionpay.com</code>.</li>
-<li>The manifest then requests host permission for that origin.</li>
-<li>ExtensionPay may store an install time, and after a purchase is started, an API key and a user record, in Chrome sync storage. That user record can include the email address the person gives ExtensionPay.</li>
-<li>Snippet text, page text, and clipboard text are not part of those requests.</li>
-</ul>
-<p>This repository does not enable that mode.</p>
+<h2>Payments</h2>
+<p>Pro is a one-time $9.99 purchase. There is no trial. Checkout is handled by ExtensionPay, which uses Stripe. Harbor never sees your card number, expiry, or security code. The extension only learns whether the purchase is paid, from ExtensionPay's <code>user.paid</code> flag.</p>
+<p>To check that flag and to open checkout, the background service worker contacts <code>https://extensionpay.com</code>. The manifest requests host permission for that site and for no other website. Snippet text, page text, and clipboard text are not part of those requests.</p>
+<p>ExtensionPay may store an install time in Chrome sync storage. After you start checkout, it may also store an API key and a user record there. That user record can include the email address you give ExtensionPay. Harbor does not read card details from that record, and it does not run its own payment server.</p>
 <h2>Incognito</h2>
 <p>Harbor is allowed in incognito and uses the same library as the normal window (<code>incognito: spanning</code>). Snippets you save in one are available in the other.</p>
 <h2>What Harbor does not do</h2>
 <ul>
 <li>No analytics, telemetry, or advertising.</li>
-<li>No account, and no server for saving or syncing snippets.</li>
+<li>No account of our own, and no server for saving or syncing snippets.</li>
 <li>No remotely hosted code. The extension runs the files in its package.</li>
 <li>No request that you rate the extension in order to unlock a feature.</li>
 </ul>
 <h2>Contact</h2>
-<p>Publisher contact: myquestexp@gmail.com.</p></body></html>
+<p>Publisher contact: myquestexp@gmail.com</p></body></html>
