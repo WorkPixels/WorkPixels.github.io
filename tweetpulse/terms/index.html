@@ -1,0 +1,129 @@
+<!-- Not legal advice to the publisher. This file is a product draft for Kenndell Dunaway / CloudSoft.Studio. Have a lawyer review it before you rely on it. This comment is not part of the terms shown to users. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TweetPulse Terms of Service</title>
+  <style>
+    :root { color-scheme: light; }
+    body {
+      margin: 0;
+      background: #f8fafc;
+      color: #0f172a;
+      font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+      line-height: 1.6;
+    }
+    main {
+      max-width: 42rem;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+    h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 0.5rem; }
+    h2 { font-size: 1.25rem; margin: 2rem 0 0.5rem; }
+    p, li { font-size: 1.05rem; }
+    .meta { color: #334155; font-family: system-ui, sans-serif; font-size: 0.95rem; }
+    .risk {
+      background: #fff7ed;
+      border-left: 6px solid #c2410c;
+      padding: 0.25rem 1rem;
+      margin: 1rem 0;
+    }
+    blockquote {
+      margin: 0.75rem 0;
+      padding-left: 1rem;
+      border-left: 3px solid #cbd5e1;
+      color: #1e293b;
+    }
+    a { color: #0369a1; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.92em; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>TweetPulse Terms of Service</h1>
+    <p class="meta">Effective date: December 16, 2026<br />Terms version: 2026-12-16</p>
+    <p>These terms are the agreement between you and Kenndell Dunaway, publishing as CloudSoft.Studio ("we", "us"), for the TweetPulse browser extension and the licensing service at tweetpulse.cloudsoft.studio.</p>
+    <p>The current version is posted at <a href="https://workpixels.github.io/tweetpulse/terms/">https://workpixels.github.io/tweetpulse/terms/</a>. The privacy policy is at <a href="https://tweetpulse.cloudsoft.studio/privacy">https://tweetpulse.cloudsoft.studio/privacy</a>.</p>
+
+    <h2>1. Who provides TweetPulse</h2>
+    <p>TweetPulse is provided by Kenndell Dunaway, CloudSoft.Studio. You can reach us at <a href="mailto:myquestexp@gmail.com">myquestexp@gmail.com</a>.</p>
+    <p>TweetPulse is a Chrome extension for reviewing and managing accounts you follow on X. After you accept the warning in the extension and turn the feature on, it can also follow and unfollow accounts for you. Paid plans are billed by Stripe. A Cloudflare worker at tweetpulse.cloudsoft.studio creates the Stripe Checkout session, stores license keys, opens the Stripe billing portal, and, on the Pro plan, forwards AI prompts to Google Gemini.</p>
+
+    <h2>2. Eligibility</h2>
+    <p>Use TweetPulse only if you can enter a binding contract where you live, and only on an X account you are allowed to use. The extension does not check your age or identity. You are responsible for complying with X's rules and with the laws that apply to you.</p>
+
+    <h2>3. License</h2>
+    <p>We grant you a personal, non-exclusive, non-transferable, revocable license to install and use the TweetPulse extension. We do not sell you the software. You may not sell, rent, or redistribute it, and you may not bypass the license check, except where the law does not allow that restriction.</p>
+    <p>A paid license key can be active on a limited number of browsers at the same time. The licensing server's default limit is 3 browsers, unless we configure a different number. Deactivating a browser frees a slot. Installing the extension again can use another slot.</p>
+
+    <h2>4. Paid plans</h2>
+    <p>Prices are in US dollars.</p>
+    <ul>
+      <li>BYOK (bring your own AI key): $4.99 per month, or $49 per year.</li>
+      <li>Pro (managed AI): $9.99 per month, or $99 per year.</li>
+    </ul>
+    <p>Both paid plans unlock background Auto-Pilot (automatic follow and automatic unfollow) and batch unfollow. The free extension, after you accept the session warning, can audit who you follow and can follow or unfollow one account at a time. It does not turn on Auto-Pilot, batch unfollow, or the AI tools.</p>
+    <p>BYOK sends the prompts you submit from your browser to the AI provider you choose: Google Gemini, OpenAI, Anthropic, or a local Ollama server. You supply that provider's API key. Pro sends those prompts through our worker to Google Gemini. The extension currently shows a cap of 500 managed AI calls per month. The server uses that same number unless a different cap is configured, and it will not set the cap below 50.</p>
+    <p>Stripe bills the subscription. The extension opens checkout on our server, which creates a Stripe Checkout session. After Stripe accepts payment, you get a license key and paste it into the extension. From the billing screen, with an active license, you can open the Stripe billing portal to cancel or manage the subscription. Canceling stops future renewal. It does not delete data stored in your browser. We do not promise refunds.</p>
+    <p>If a license check says the subscription is not active, the extension treats the plan as inactive and turns Auto-Pilot off. If our server cannot be reached, the extension may keep the last active status for up to 72 hours and then treat the license as expired.</p>
+
+    <h2>5. X account risk</h2>
+    <div class="risk">
+      <p>Read this section before you use Auto-Pilot, batch unfollow, or let TweetPulse read your X session. This is the same warning the extension shows.</p>
+      <p>TweetPulse follows and unfollows accounts through X's website, not through X's official API. To do that, it reads your X session: the ct0 and twid cookies, and authorization headers copied from X's own requests, then calls X's internal web endpoints.</p>
+      <p>X's Automation rules prohibit non-API automation, including scripting the X website, and they prohibit following or unfollowing accounts in a bulk, aggressive, or indiscriminate way. X's Terms of Service prohibit accessing X by automated means other than its published interfaces. X may limit your account, lock it, or permanently suspend it.</p>
+      <p>You use Auto-Pilot, batch unfollow, and these session calls at your own risk. TweetPulse is not affiliated with or endorsed by X Corp.</p>
+    </div>
+    <p>The extension asks you to check a box and press a button before any of these can run: turning Auto-Pilot on, starting a batch unfollow, and the first time it reads your X session for those calls. The box is not checked for you. If you decline, that feature stays off. We store your acceptance in <code>chrome.storage.local</code> on your device, with this terms version and the time you accepted. If the terms version changes, those features stay off until you accept the new version.</p>
+    <p>X publishes the rules this warning is based on. These are X's words:</p>
+    <p>X Automation rules, <a href="https://help.x.com/en/rules-and-policies/x-automation">https://help.x.com/en/rules-and-policies/x-automation</a>:</p>
+    <blockquote>Use non-API-based forms of automation, such as scripting the X website. The use of these techniques may result in the permanent suspension of your account.</blockquote>
+    <blockquote>You may not follow or unfollow X accounts in a bulk, aggressive, or indiscriminate manner.</blockquote>
+    <blockquote>Note that applications that claim to get users more followers are also prohibited under the X Rules.</blockquote>
+    <p>X's Authenticity policy, <a href="https://help.x.com/en/rules-and-policies/platform-manipulation">https://help.x.com/en/rules-and-policies/platform-manipulation</a>, says the following are not allowed:</p>
+    <blockquote>engaging in "follow churn" – following and then unfollowing large numbers of accounts in an effort to inflate one's own follower count</blockquote>
+    <blockquote>engaging in indiscriminate following – following and/or unfollowing a large number of unrelated accounts in a short time period, particularly by automated means</blockquote>
+    <blockquote>Unauthorized automation: Automated or scripted accounts that do not comply with our Developer Policy.</blockquote>
+    <p>That policy also says "as a user you are ultimately responsible for third-party applications you may authorize to access or use your account." On enforcement, it says "When we detect suspicious levels of activity, accounts may be locked" and "For severe violations, accounts will be permanently suspended at first detection." It also describes temporarily locking accounts.</p>
+    <p>X Terms of Service, <a href="https://x.com/en/tos">https://x.com/en/tos</a>:</p>
+    <blockquote>You may not access the Services in any way other than through the currently available, published interfaces that we provide.</blockquote>
+    <blockquote>crawling or scraping the Services in any form, for any purpose without our prior written consent is expressly prohibited</blockquote>
+    <blockquote>access or search or attempt to access or search the Services by any means (automated or otherwise) other than through our currently available, published interfaces that are provided by us</blockquote>
+    <p>Read those pages yourself. They can change, and the pages control what X requires.</p>
+    <p>Daily caps, active hours, and delays inside TweetPulse do not make this allowed under X's rules, and they do not stop X from limiting, locking, or suspending your account. When Auto-Pilot is on, a background alarm follows queued accounts about every 15 minutes, and a separate alarm can unfollow non-mutual accounts that TweetPulse itself followed, after the grace period you set. The first auto-unfollow wait is about 5 minutes, then about every 15 minutes. Auto-Pilot does not ask you before each account. It also waits at least a minimum interval after the previous follow or unfollow. That minimum is 180 seconds unless you change it. A saved maximum delay is not used. There is no bell-curve delay. Batch unfollow unfollows accounts in the current filter about 3 to 5.5 seconds apart, until you stop it or the daily unfollow cap or the burst limit stops it.</p>
+    <p>The ct0 and twid cookies and the copied authorization headers are stored in <code>chrome.storage.local</code> and are sent to X from your browser. The licensing server is not given your X password or those cookies.</p>
+
+    <h2>6. Your responsibility</h2>
+    <p>You are responsible for activity on your X account. That includes follows, unfollows, and anything you post or reply, including actions TweetPulse takes after you accept these terms and turn a feature on. You can turn Auto-Pilot off in the extension. You can stop a batch unfollow while it is running.</p>
+    <p>Do not use TweetPulse to break X's rules, to harass anyone, or to inflate follower counts. We do not control X. We cannot restore an account that X limits, locks, or suspends.</p>
+
+    <h2>7. No affiliation with X</h2>
+    <p>TweetPulse is not affiliated with, endorsed by, or sponsored by X Corp. or Twitter. X and Twitter are trademarks of their owners. We use those names only to describe the service the extension works with.</p>
+
+    <h2>8. AI output</h2>
+    <p>Profile summaries and reply drafts can be wrong, incomplete, biased, or a poor fit. On BYOK, the provider you select writes them. On Pro, Google Gemini writes them through our worker, up to the monthly cap. You are responsible for reading a draft before you post it. We do not promise that AI text is accurate, original, or safe to publish.</p>
+
+    <h2>9. Disclaimer of warranties</h2>
+    <p>TweetPulse is provided "as is" and "as available." To the fullest extent the law allows, we disclaim warranties of merchantability, fitness for a particular purpose, title, and non-infringement, and any warranty that the extension will grow an audience, keep an X account in good standing, be free of errors, or run without interruption. Some places do not allow these disclaimers. There, they apply only as far as the law allows.</p>
+
+    <h2>10. Limitation of liability</h2>
+    <p>To the fullest extent the law allows, Kenndell Dunaway and CloudSoft.Studio are not liable for indirect, incidental, special, consequential, or punitive damages, or for lost profits, lost followers, lost data, or an X limit, lock, or suspension, even if we knew that might happen.</p>
+    <p>If we are liable for a claim arising out of these terms or TweetPulse, the total liability is limited to the amount you paid us for TweetPulse in the 12 months before the claim. If you used only the free extension, that amount is zero.</p>
+    <p>Some places do not allow these limits. There, they apply only as far as the law allows. Nothing in these terms limits liability for fraud, or for harm that the law does not allow us to limit.</p>
+
+    <h2>11. Termination</h2>
+    <p>You may stop using TweetPulse at any time by turning the features off and removing the extension. You may cancel a paid plan in the Stripe billing portal. We may stop offering the extension or the licensing service. Sections that should still apply after that, including the X account risk, the disclaimers, and the liability limit, remain in effect.</p>
+
+    <h2>12. Changes</h2>
+    <p>We may change these terms by posting a new version at <a href="https://workpixels.github.io/tweetpulse/terms/">https://workpixels.github.io/tweetpulse/terms/</a>. The version is the date in the heading "Terms version." The extension stores the version you accepted. If that version changes, Auto-Pilot, batch unfollow, and reading your X session stay off until you accept the new version in the extension. New purchases use the price shown at checkout. A change to these terms does not, by itself, rewrite a charge Stripe has already made.</p>
+
+    <h2>13. Governing law</h2>
+    <p>These terms are governed by the laws of the State of Texas, United States, without regard to its conflict-of-law rules. Courts located in the State of Texas have exclusive jurisdiction over disputes arising out of these terms or TweetPulse, except where a law that applies to you does not allow that.</p>
+
+    <h2>14. Contact</h2>
+    <p>Kenndell Dunaway<br />CloudSoft.Studio<br /><a href="mailto:myquestexp@gmail.com">myquestexp@gmail.com</a></p>
+    <p>Privacy policy: <a href="https://tweetpulse.cloudsoft.studio/privacy">https://tweetpulse.cloudsoft.studio/privacy</a></p>
+  </main>
+</body>
+</html>
